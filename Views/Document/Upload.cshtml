@@ -1,0 +1,44 @@
+﻿@model SecureVault.Models.Document
+
+@{
+    ViewData["Title"] = "Upload Document";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4>📤 Document Upload Karo</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Upload" method="post">
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label">Document Title</label>
+                        <input asp-for="Title" class="form-control" placeholder="Q1 Report..." />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Category" class="form-label">Category</label>
+                        <select asp-for="Category" class="form-select">
+                            <option value="">-- Select karo --</option>
+                            <option>Internal</option>
+                            <option>Confidential</option>
+                            <option>Report</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Content" class="form-label">Content</label>
+                        <textarea asp-for="Content" class="form-control" rows="5"
+                                  placeholder="Document ka content yahan likhoo..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">📤 Upload Karo</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

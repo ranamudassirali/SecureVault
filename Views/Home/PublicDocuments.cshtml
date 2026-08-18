@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Public Documents";
+}
+
+<div class="mb-4">
+    <h2>🌐 Public Documents</h2>
+    <p class="text-muted">Ye documents sab dekh sakte hain — login ki zaroorat nahi</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">📋 Company Policy 2026</h5>
+                <p class="card-text text-muted small">
+                    General company rules aur regulations
+                </p>
+                <span class="badge bg-success">Public</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">📅 Holiday Calendar</h5>
+                <p class="card-text text-muted small">
+                    2026 ke public holidays ki list
+                </p>
+                <span class="badge bg-success">Public</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">📞 Contact Directory</h5>
+                <p class="card-text text-muted small">
+                    Department heads ke contact numbers
+                </p>
+                <span class="badge bg-success">Public</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (!User.Identity!.IsAuthenticated)
+{
+    <div class="alert alert-info mt-3">
+        🔐 Zyada documents dekhne ke liye
+        <a asp-controller="Account" asp-action="Login">Login karo</a>
+    </div>
+}

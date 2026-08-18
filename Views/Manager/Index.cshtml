@@ -1,0 +1,73 @@
+﻿@model List<SecureVault.Models.Document>
+
+@{
+    ViewData["Title"] = "Manager — Team Documents";
+}
+
+<h2>👔 Team Documents</h2>
+<p class="text-muted">Approve ya reject karo employees ke documents</p>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">✅ @TempData["Success"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Abhi koi document nahi hai.</div>
+}
+else
+{
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Uploaded By</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var doc in Model)
+            {
+                <tr>
+                    <td><strong>@doc.Title</strong></td>
+                    <td>@doc.UploadedByName</td>
+                    <td><span class="badge bg-secondary">@doc.Category</span></td>
+                    <td>
+                        @if (doc.Status == "Approved")
+                        {
+                            <span class="badge bg-success">✅ Approved</span>
+                        }
+                        else if (doc.Status == "Rejected")
+                        {
+                            <span class="badge bg-danger">❌ Rejected</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">⏳ Pending</span>
+                        }
+                    </td>
+                    <td>
+                        @if (doc.Status == "Pending")
+                        {
+                            <form asp-action="Approve" asp-route-id="@doc.Id"
+                                  method="post" class="d-inline">
+                                <button class="btn btn-success btn-sm">✅ Approve</button>
+                            </form>
+                            <form asp-action="Reject" asp-route-id="@doc.Id"
+                                  method="post" class="d-inline ms-1">
+                                <button class="btn btn-danger btn-sm">❌ Reject</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-muted small">Done</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

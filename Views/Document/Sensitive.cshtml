@@ -1,0 +1,51 @@
+﻿@model List<SecureVault.Models.Document>
+
+@{
+    ViewData["Title"] = "Sensitive Documents";
+}
+
+<div class="alert alert-warning">
+    ⚠️ <strong>Sensitive Area</strong> —
+    Sirf established employees ka access hai (1+ din purane accounts)
+</div>
+
+<h2>⚠️ Internal Documents</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Koi internal document nahi hai.</div>
+}
+else
+{
+    <table class="table table-hover">
+        <thead class="table-warning">
+            <tr>
+                <th>Title</th>
+                <th>Uploaded By</th>
+                <th>Category</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var doc in Model)
+            {
+                <tr>
+                    <td>@doc.Title</td>
+                    <td>@doc.UploadedByName</td>
+                    <td><span class="badge bg-secondary">@doc.Category</span></td>
+                    <td>
+                        <span class="badge bg-@(doc.Status == "Approved" ?
+                                                        "success" : doc.Status == "Rejected" ?
+                                                        "danger" : "warning")">
+                            @doc.Status
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Index" class="btn btn-outline-secondary mt-3">
+    ← Wapas Jao
+</a>

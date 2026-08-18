@@ -1,0 +1,67 @@
+﻿@model List<SecureVault.Models.ViewModels.UserWithRoleViewModel>
+
+@{
+    ViewData["Title"] = "Admin — User Management";
+}
+
+<h2>👑 User Management</h2>
+<p class="text-muted">Saare users aur unke roles manage karo</p>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">✅ @TempData["Success"]</div>
+}
+
+<table class="table table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Current Role</th>
+            <th>Joined</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td><strong>@user.FullName</strong></td>
+                <td>@user.Email</td>
+                <td>@user.Department</td>
+                <td>
+                    <span class="badge @(user.Role == "Admin" ? "bg-danger" :
+                                                                 user.Role == "Manager" ? "bg-info" :
+                                                                 user.Role == "Employee" ? "bg-primary" : "bg-secondary")">
+                        @user.Role
+                    </span>
+                </td>
+                <td>@user.JoinedDate.ToString("dd MMM yyyy")</td>
+                <td>
+                    <!-- Role Change Form -->
+                    <form asp-action="ChangeRole" method="post" class="d-inline">
+                        <input type="hidden" name="userId" value="@user.UserId" />
+                        <select name="newRole" class="form-select form-select-sm d-inline w-auto">
+                            <option>Admin</option>
+                            <option>Manager</option>
+                            <option>Employee</option>
+                            <option>Guest</option>
+                        </select>
+                        <button class="btn btn-warning btn-sm ms-1">Change</button>
+                    </form>
+
+                    <!-- Delete Form -->
+                    @if (user.Email != "admin@securevault.com")
+                    {
+                        <form asp-action="DeleteUser" method="post" class="d-inline ms-1"
+                              onsubmit="return confirm('Sure ho? User delete ho jayega!')">
+                            <input type="hidden" name="userId" value="@user.UserId" />
+                            <button class="btn btn-danger btn-sm">🗑️</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

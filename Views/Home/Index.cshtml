@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4">🔐 SecureVault</h1>
+    <p class="lead text-muted">Company Internal Document Management Portal</p>
+    <hr />
+
+    <div class="row mt-4 justify-content-center">
+        <div class="col-md-3">
+            <div class="card border-secondary mb-3">
+                <div class="card-body text-center">
+                    <h2>👑</h2>
+                    <h5>Admin</h5>
+                    <p class="small text-muted">Users manage karo, roles assign karo</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-info mb-3">
+                <div class="card-body text-center">
+                    <h2>👔</h2>
+                    <h5>Manager</h5>
+                    <p class="small text-muted">Documents approve/reject karo</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-primary mb-3">
+                <div class="card-body text-center">
+                    <h2>👨‍💼</h2>
+                    <h5>Employee</h5>
+                    <p class="small text-muted">Apne documents upload karo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (!User.Identity!.IsAuthenticated)
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-dark btn-lg me-2">🔑 Login</a>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-dark btn-lg">📝 Register</a>
+    }
+    else
+    {
+        <a asp-controller="Document" asp-action="Index" class="btn btn-primary btn-lg">
+            📄 My Documents Dekho
+        </a>
+    }
+</div>

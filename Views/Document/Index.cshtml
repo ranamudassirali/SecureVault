@@ -1,0 +1,59 @@
+﻿@model List<SecureVault.Models.Document>
+
+@{
+    ViewData["Title"] = "My Documents";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📄 Mere Documents</h2>
+    <a asp-action="Upload" class="btn btn-primary">+ New Upload</a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">✅ @TempData["Success"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Abhi koi document nahi hai. Pehla document upload karo! ☝️
+    </div>
+}
+else
+{
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Upload Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var doc in Model)
+            {
+                <tr>
+                    <td>@doc.Title</td>
+                    <td><span class="badge bg-secondary">@doc.Category</span></td>
+                    <td>
+                        @if (doc.Status == "Approved")
+                        {
+                            <span class="badge bg-success">✅ Approved</span>
+                        }
+                        else if (doc.Status == "Rejected")
+                        {
+                            <span class="badge bg-danger">❌ Rejected</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">⏳ Pending</span>
+                        }
+                    </td>
+                    <td>@doc.UploadedAt.ToString("dd MMM yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

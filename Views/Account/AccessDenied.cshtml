@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="text-center py-5">
+
+    <div class="display-1 mb-3">🚫</div>
+
+    <h1 class="display-2 fw-bold text-danger">403</h1>
+
+    <h2 class="mb-3">Access Denied</h2>
+
+    <p class="text-muted lead">
+        Tumhare paas is page ko dekhne ki permission nahi hai.
+    </p>
+
+    <hr class="w-25 mx-auto" />
+
+    @if (User.Identity!.IsAuthenticated)
+    {
+        <div class="alert alert-warning mt-3 w-50 mx-auto">
+            ⚠️ <strong>@User.Identity.Name</strong> —
+            tumhara role is section ke liye authorized nahi hai.<br />
+            Admin se contact karo:
+            <a href="mailto:admin@securevault.com">admin@securevault.com</a>
+        </div>
+    }
+
+    <div class="mt-4">
+        <a asp-controller="Home" asp-action="Index"
+           class="btn btn-primary me-2">🏠 Home Jao</a>
+
+        @if (User.Identity!.IsAuthenticated)
+        {
+            <a asp-controller="Document" asp-action="Index"
+               class="btn btn-outline-secondary">📄 My Documents</a>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login"
+               class="btn btn-outline-dark">🔑 Login Karo</a>
+        }
+    </div>
+</div>
